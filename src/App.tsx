@@ -1,22 +1,86 @@
 import { Shield, Calendar, FileText, Users, Phone, Mail, MapPin, CheckCircle2 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { WhatAreSupervisedVisits } from './pages/WhatAreSupervisedVisits';
 import { AreasOfService } from './pages/AreasOfService';
 import { ContactForm } from './components/ContactForm';
 
+type Page = 'home' | 'what-are-supervised-visits' | 'areas-of-service' | 'contact';
+
+const PAGE_META: Record<Page, { title: string; description: string }> = {
+  home: {
+    title: 'Supervised Visitation California | Professional Monitors | AA Andrea Armstrong',
+    description: 'Professional supervised visitation and court ordered visitation monitoring in Los Angeles and throughout California. Certified monitors, neutral meeting locations, and detailed court reports.',
+  },
+  'what-are-supervised-visits': {
+    title: 'What Are Supervised Visits? | AA Andrea Armstrong',
+    description: 'Learn about supervised visitation in California — when courts order it, what happens during visits, and how professional monitors help families navigate the process.',
+  },
+  'areas-of-service': {
+    title: 'Areas of Service | Supervised Visitation Los Angeles & Ventura County | AA Andrea Armstrong',
+    description: 'AA Andrea Armstrong provides professional supervised visitation services throughout Los Angeles County, Ventura County, and the San Fernando Valley, including Camarillo, Oxnard, Burbank, Pasadena, and more.',
+  },
+  contact: {
+    title: 'Contact Us | Schedule a Supervised Visit | AA Andrea Armstrong',
+    description: 'Contact AA Andrea Armstrong to schedule supervised visitation or monitored exchanges in California. Call 818-825-0134 or send a message to get started.',
+  },
+};
+
+const PAGE_PATHS: Record<Page, string> = {
+  home: '/',
+  'what-are-supervised-visits': '/what-are-supervised-visits',
+  'areas-of-service': '/areas-of-service',
+  contact: '/contact',
+};
+
+function getPageFromPath(path: string): Page {
+  if (path.startsWith('/what-are-supervised-visits')) return 'what-are-supervised-visits';
+  if (path.startsWith('/areas-of-service')) return 'areas-of-service';
+  if (path.startsWith('/contact')) return 'contact';
+  return 'home';
+}
+
+function updateDocumentMeta(page: Page) {
+  const meta = PAGE_META[page];
+  document.title = meta.title;
+  const descEl = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+  if (descEl) descEl.content = meta.description;
+}
+
 function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'what-are-supervised-visits' | 'areas-of-service' | 'contact'>('home');
+  const [currentPage, setCurrentPage] = useState<Page>(() =>
+    getPageFromPath(window.location.pathname)
+  );
+
+  const navigate = (page: Page) => {
+    window.history.pushState({}, '', PAGE_PATHS[page]);
+    updateDocumentMeta(page);
+    setCurrentPage(page);
+    window.scrollTo(0, 0);
+  };
+
+  useEffect(() => {
+    updateDocumentMeta(currentPage);
+
+    const handlePopState = () => {
+      const page = getPageFromPath(window.location.pathname);
+      updateDocumentMeta(page);
+      setCurrentPage(page);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   if (currentPage === 'what-are-supervised-visits') {
-    return <WhatAreSupervisedVisits onNavigate={setCurrentPage} />;
+    return <WhatAreSupervisedVisits onNavigate={navigate} />;
   }
 
   if (currentPage === 'areas-of-service') {
-    return <AreasOfService onNavigate={setCurrentPage} />;
+    return <AreasOfService onNavigate={navigate} />;
   }
 
   if (currentPage === 'contact') {
-    return <ContactForm onNavigate={setCurrentPage} />;
+    return <ContactForm onNavigate={navigate} />;
   }
 
   return (
@@ -24,24 +88,24 @@ function App() {
       <header className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
-            <button onClick={() => setCurrentPage('home')} className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
+            <button onClick={() => navigate('home')} className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
               <img src="/IMG_0292.jpg" alt="AA Supervised Visits Logo" className="w-12 h-12 object-contain" />
               <div>
                 <h1 className="text-2xl font-bold text-gray-900">AA Andrea Armstrong</h1>
                 <p className="text-sm text-gray-600">Professional Supervised Visitation Monitors</p>
               </div>
             </button>
-            <div className="hidden md:flex items-center space-x-6">
-              <button onClick={() => setCurrentPage('what-are-supervised-visits')} className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+            <nav className="hidden md:flex items-center space-x-6">
+              <a href="/what-are-supervised-visits" onClick={(e) => { e.preventDefault(); navigate('what-are-supervised-visits'); }} className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
                 What Are Supervised Visits?
-              </button>
-              <button onClick={() => setCurrentPage('areas-of-service')} className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              </a>
+              <a href="/areas-of-service" onClick={(e) => { e.preventDefault(); navigate('areas-of-service'); }} className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
                 Areas of Service
-              </button>
-              <button onClick={() => setCurrentPage('contact')} className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+              </a>
+              <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium">
                 Contact Us
-              </button>
-            </div>
+              </a>
+            </nav>
           </div>
         </div>
       </header>
@@ -56,12 +120,12 @@ function App() {
               AA Andrea Armstrong provides professional supervised visitation and exchange monitoring services throughout California and Los Angeles. Our court-ordered visitation monitors ensure safe, neutral, and supportive environments for children and parents navigating custody arrangements.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button onClick={() => setCurrentPage('contact')} className="bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors font-medium text-lg shadow-lg hover:shadow-xl">
+              <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition-colors font-medium text-lg shadow-lg hover:shadow-xl">
                 Schedule Visit
-              </button>
-              <button onClick={() => setCurrentPage('contact')} className="bg-white text-blue-600 px-8 py-4 rounded-lg hover:bg-gray-50 transition-colors font-medium text-lg border-2 border-blue-600">
+              </a>
+              <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="bg-white text-blue-600 px-8 py-4 rounded-lg hover:bg-gray-50 transition-colors font-medium text-lg border-2 border-blue-600">
                 Request Information
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -186,9 +250,9 @@ function App() {
               <p className="text-xl text-blue-100 mb-8 leading-relaxed">
                 Ready to schedule a supervised visitation or exchange? Contact our professional monitors today to discuss your court-ordered visitation needs. Our experienced team is here to help you navigate the process with professionalism and care.
               </p>
-              <button onClick={() => setCurrentPage('contact')} className="bg-white text-blue-600 px-8 py-4 rounded-lg hover:bg-blue-50 transition-colors font-medium text-lg shadow-lg">
+              <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="inline-block bg-white text-blue-600 px-8 py-4 rounded-lg hover:bg-blue-50 transition-colors font-medium text-lg shadow-lg">
                 Get Started Today
-              </button>
+              </a>
             </div>
             <div className="bg-white/10 backdrop-blur-sm p-8 rounded-xl">
               <h3 className="text-2xl font-bold mb-6">Contact Information</h3>
@@ -235,10 +299,10 @@ function App() {
             <div>
               <h4 className="text-lg font-bold text-white mb-4">Quick Links</h4>
               <ul className="space-y-2">
-                <li><button onClick={() => setCurrentPage('home')} className="hover:text-blue-400 transition-colors">Home</button></li>
-                <li><button onClick={() => setCurrentPage('what-are-supervised-visits')} className="hover:text-blue-400 transition-colors">What Are Supervised Visits?</button></li>
-                <li><button onClick={() => setCurrentPage('areas-of-service')} className="hover:text-blue-400 transition-colors">Areas of Service</button></li>
-                <li><button onClick={() => setCurrentPage('contact')} className="hover:text-blue-400 transition-colors">Contact</button></li>
+                <li><a href="/" onClick={(e) => { e.preventDefault(); navigate('home'); }} className="hover:text-blue-400 transition-colors">Home</a></li>
+                <li><a href="/what-are-supervised-visits" onClick={(e) => { e.preventDefault(); navigate('what-are-supervised-visits'); }} className="hover:text-blue-400 transition-colors">What Are Supervised Visits?</a></li>
+                <li><a href="/areas-of-service" onClick={(e) => { e.preventDefault(); navigate('areas-of-service'); }} className="hover:text-blue-400 transition-colors">Areas of Service</a></li>
+                <li><a href="/contact" onClick={(e) => { e.preventDefault(); navigate('contact'); }} className="hover:text-blue-400 transition-colors">Contact</a></li>
               </ul>
             </div>
             <div>

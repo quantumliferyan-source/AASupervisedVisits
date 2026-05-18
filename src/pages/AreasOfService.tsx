@@ -1,7 +1,9 @@
 import { MapPin, Phone, Mail } from 'lucide-react';
 
+type Page = 'home' | 'what-are-supervised-visits' | 'areas-of-service' | 'contact';
+
 interface AreasOfServiceProps {
-  onNavigate?: (page: 'home' | 'what-are-supervised-visits' | 'areas-of-service') => void;
+  onNavigate?: (page: Page) => void;
 }
 
 export function AreasOfService({ onNavigate }: AreasOfServiceProps) {
@@ -40,24 +42,24 @@ export function AreasOfService({ onNavigate }: AreasOfServiceProps) {
       <header className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
-            <button onClick={() => onNavigate?.('home')} className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
+            <a href="/" onClick={(e) => { e.preventDefault(); onNavigate?.('home'); }} className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
               <img src="/IMG_0292.jpg" alt="AA Supervised Visits Logo" className="w-12 h-12 object-contain" />
               <div>
                 <h1 className="text-2xl font-bold text-gray-900">AA Andrea Armstrong</h1>
                 <p className="text-sm text-gray-600">Professional Supervised Visitation Monitors</p>
               </div>
-            </button>
-            <div className="hidden md:flex items-center space-x-6">
-              <button onClick={() => onNavigate?.('what-are-supervised-visits')} className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+            </a>
+            <nav className="hidden md:flex items-center space-x-6">
+              <a href="/what-are-supervised-visits" onClick={(e) => { e.preventDefault(); onNavigate?.('what-are-supervised-visits'); }} className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
                 What Are Supervised Visits?
-              </button>
-              <button onClick={() => onNavigate?.('areas-of-service')} className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              </a>
+              <a href="/areas-of-service" onClick={(e) => { e.preventDefault(); onNavigate?.('areas-of-service'); }} className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
                 Areas of Service
-              </button>
-              <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+              </a>
+              <a href="/contact" onClick={(e) => { e.preventDefault(); onNavigate?.('contact'); }} className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium">
                 Contact Us
-              </button>
-            </div>
+              </a>
+            </nav>
           </div>
         </div>
       </header>
@@ -100,9 +102,9 @@ export function AreasOfService({ onNavigate }: AreasOfServiceProps) {
             <p className="text-xl text-blue-100 mb-6">
               AA Andrea Armstrong serves all surrounding areas throughout Southern California. If your location isn't listed above, we still may be able to help. Contact us to discuss your specific service area needs.
             </p>
-            <button className="bg-white text-blue-600 px-6 py-3 rounded-lg hover:bg-blue-50 transition-colors font-bold">
+            <a href="/contact" onClick={(e) => { e.preventDefault(); onNavigate?.('contact'); }} className="bg-white text-blue-600 px-6 py-3 rounded-lg hover:bg-blue-50 transition-colors font-bold">
               Request Service in Your Area
-            </button>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
@@ -208,12 +210,12 @@ export function AreasOfService({ onNavigate }: AreasOfServiceProps) {
               Whether you're located in Los Angeles, Ventura, or any surrounding area, AA Andrea Armstrong is here to provide professional supervised visitation services.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <button className="bg-white text-blue-600 px-8 py-4 rounded-lg hover:bg-blue-50 transition-colors font-bold text-lg">
+              <a href="/contact" onClick={(e) => { e.preventDefault(); onNavigate?.('contact'); }} className="bg-white text-blue-600 px-8 py-4 rounded-lg hover:bg-blue-50 transition-colors font-bold text-lg">
                 Contact Us Today
-              </button>
-              <button className="border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-blue-800 transition-colors font-bold text-lg">
+              </a>
+              <a href="tel:8188250134" className="border-2 border-white text-white px-8 py-4 rounded-lg hover:bg-blue-800 transition-colors font-bold text-lg">
                 Call for Service Area Details
-              </button>
+              </a>
             </div>
           </div>
 

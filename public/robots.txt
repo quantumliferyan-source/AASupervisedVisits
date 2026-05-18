@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aasupervisedvisits.netlify.app/sitemap.xml
