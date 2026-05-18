@@ -1,7 +1,9 @@
 import { CheckCircle2, AlertCircle, Heart, Scale, FileText } from 'lucide-react';
 
+type Page = 'home' | 'what-are-supervised-visits' | 'areas-of-service' | 'contact';
+
 interface WhatAreSupervisedVisitsProps {
-  onNavigate?: (page: 'home' | 'what-are-supervised-visits' | 'areas-of-service') => void;
+  onNavigate?: (page: Page) => void;
 }
 
 export function WhatAreSupervisedVisits({ onNavigate }: WhatAreSupervisedVisitsProps) {
@@ -10,24 +12,24 @@ export function WhatAreSupervisedVisits({ onNavigate }: WhatAreSupervisedVisitsP
       <header className="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex justify-between items-center">
-            <button onClick={() => onNavigate?.('home')} className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
+            <a href="/" onClick={(e) => { e.preventDefault(); onNavigate?.('home'); }} className="flex items-center space-x-3 hover:opacity-80 transition-opacity">
               <img src="/IMG_0292.jpg" alt="AA Supervised Visits Logo" className="w-12 h-12 object-contain" />
               <div>
                 <h1 className="text-2xl font-bold text-gray-900">AA Andrea Armstrong</h1>
                 <p className="text-sm text-gray-600">Professional Supervised Visitation Monitors</p>
               </div>
-            </button>
-            <div className="hidden md:flex items-center space-x-6">
-              <button onClick={() => onNavigate?.('what-are-supervised-visits')} className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+            </a>
+            <nav className="hidden md:flex items-center space-x-6">
+              <a href="/what-are-supervised-visits" onClick={(e) => { e.preventDefault(); onNavigate?.('what-are-supervised-visits'); }} className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
                 What Are Supervised Visits?
-              </button>
-              <button onClick={() => onNavigate?.('areas-of-service')} className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
+              </a>
+              <a href="/areas-of-service" onClick={(e) => { e.preventDefault(); onNavigate?.('areas-of-service'); }} className="text-gray-700 hover:text-blue-600 transition-colors font-medium">
                 Areas of Service
-              </button>
-              <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium">
+              </a>
+              <a href="/contact" onClick={(e) => { e.preventDefault(); onNavigate?.('contact'); }} className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium">
                 Contact Us
-              </button>
-            </div>
+              </a>
+            </nav>
           </div>
         </div>
       </header>
@@ -180,9 +182,9 @@ export function WhatAreSupervisedVisits({ onNavigate }: WhatAreSupervisedVisitsP
             <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
               AA Andrea Armstrong provides professional supervised visitation monitoring throughout Los Angeles and California. Our certified monitors are experienced in facilitating safe, supportive visits.
             </p>
-            <button className="bg-white text-blue-600 px-8 py-4 rounded-lg hover:bg-blue-50 transition-colors font-bold text-lg">
+            <a href="/contact" onClick={(e) => { e.preventDefault(); onNavigate?.('contact'); }} className="inline-block bg-white text-blue-600 px-8 py-4 rounded-lg hover:bg-blue-50 transition-colors font-bold text-lg">
               Contact Us Today
-            </button>
+            </a>
           </div>
 
           <div className="prose max-w-none text-gray-700">
